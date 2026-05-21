@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Settings } from "lucide-react";
 
 export const metadata = {
@@ -12,19 +13,27 @@ export default function SettingsPage() {
           Settings
         </h1>
         <p className="mt-1 text-sm text-stone-600">
-          Reminders, goals, and app preferences.
+          Environment and deployment notes.
         </p>
       </header>
 
-      <div className="flex flex-col items-center rounded-2xl border border-dashed border-stone-300 bg-white px-6 py-12 text-center">
-        <Settings className="h-10 w-10 text-stone-400" aria-hidden />
-        <p className="mt-4 font-medium text-stone-800">Settings coming soon</p>
-        <p className="mt-2 max-w-xs text-sm text-stone-600">
-          Hydration goals, reminder times, and export options will live here.
+      <div className="rounded-xl border border-stone-200 bg-white p-4 text-sm text-stone-700">
+        <p>
+          Set <code className="rounded bg-stone-100 px-1">ADMIN_PIN</code> in{" "}
+          <code className="rounded bg-stone-100 px-1">.env</code> for Debrief
+          access.
+        </p>
+        <p className="mt-2">
+          See{" "}
+          <Link href="/about" className="font-medium text-teal-700 hover:underline">
+            About
+          </Link>{" "}
+          for policy-safe logging guidance.
         </p>
       </div>
 
       <p className="text-center text-xs text-stone-500">
+        <Settings className="mr-1 inline h-3 w-3" aria-hidden />
         Carrier Journal · unofficial personal tool
       </p>
     </div>
