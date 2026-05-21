@@ -17,10 +17,48 @@ model DailyEntry {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
+  weightLbs      Float?
+  milesWalked    Float?
+  steps          Int?
+  sleepHours     Float?
+  soreness       Int?
+  energy         Int?
+  mood           Int?
+  weather        String?
+  temperatureF   Float?
+  heatIndexF     Float?
+  difficulty     Int?
+  mailLoad       String?
+  dogEncounter   Boolean  @default(false)
+  rain           Boolean  @default(false)
+  storm          Boolean  @default(false)
+  snow           Boolean  @default(false)
+  heatDay        Boolean  @default(false)
+  enjoyedToday   Boolean?
+  privateNote    String?
+  publicNote     String?
+  publishPublic  Boolean  @default(false)
+
   waterLogs  WaterLog[]
   moodLogs   MoodLog[]
   weightLogs WeightLog[]
   fieldNotes FieldNote[]
+}
+
+model CarrierEvent {
+  id           String   @id @default(cuid())
+  createdAt    DateTime @default(now())
+  eventDate    DateTime
+  eventType    String
+  numericValue Float?
+  textValue    String?
+  intensity    Int?
+  isPrivate    Boolean  @default(true)
+  source       String   @default("field")
+  metadata     String?
+
+  @@index([eventDate])
+  @@index([eventDate, eventType])
 }
 
 model WaterLog {
