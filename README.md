@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Carrier Journal
 
-## Getting Started
+Unofficial, private, mobile-first web app for personal fitness and field notes while training to become a city mail carrier. **Not affiliated with USPS** — no official branding.
 
-First, run the development server:
+## Stack
+
+- Next.js (App Router) + TypeScript
+- Tailwind CSS
+- Prisma + SQLite (local-first MVP)
+- PWA-ready manifest (add icons before install prompts)
+
+## Prerequisites
+
+- Node.js 20+
+- npm
+
+## Local setup
 
 ```bash
+# Install dependencies
+npm install
+
+# Copy environment file (or use the generated .env)
+cp .env.example .env
+
+# Create SQLite DB and apply schema
+npm run db:migrate
+
+# Start dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). Resize the browser or use your phone on the same network to check the mobile layout.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Useful commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+|--------|-------------|
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm run start` | Run production build |
+| `npm run db:migrate` | Apply Prisma migrations |
+| `npm run db:studio` | Open Prisma Studio |
+| `npm run lint` | ESLint |
 
-## Learn More
+## Routes
 
-To learn more about Next.js, take a look at the following resources:
+| Path | Purpose |
+|------|---------|
+| `/` | Home dashboard |
+| `/today` | Today overview |
+| `/log` | Logging hub |
+| `/history` | History (placeholder) |
+| `/settings` | Settings (placeholder) |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project layout
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+app/                 # App Router pages
+components/
+  home/              # Dashboard widgets
+  layout/            # Shell + bottom navigation
+lib/                 # Prisma client, date helpers
+prisma/
+  schema.prisma      # Data models
+  migrations/        # SQL migrations
+public/
+  manifest.webmanifest
+```
 
-## Deploy on Vercel
+## Data models
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `DailyEntry` — one row per calendar day
+- `WaterLog`, `MoodLog`, `WeightLog`, `FieldNote` — time-stamped logs
+- `ReminderSetting` — future notification preferences
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## PWA notes
+
+`public/manifest.webmanifest` is included. Add `icon-192.png` and `icon-512.png` under `public/` and list them in the manifest before relying on “Add to Home Screen” on iOS/Android.
+
+## Deploy (later)
+
+Build for a VPS subdomain (e.g. `journal.stepweaver.dev`):
+
+1. Set `DATABASE_URL` to a persistent SQLite path or migrate to Postgres.
+2. `npm run build && npm run start` behind a reverse proxy with HTTPS.
+
+## Disclaimer
+
+Personal tool only. Avoid logging workplace-sensitive operational data. Use personal effort and wellness metrics, not official mail metrics.

@@ -1,0 +1,11 @@
+{
+  "name": "Carrier Journal",
+  "short_name": "Journal",
+  "description": "Personal fitness and field-notes journal for carrier training.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafaf9",
+  "theme_color": "#0d9488",
+  "orientation": "portrait-primary",
+  "icons": []
+}
