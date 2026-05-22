@@ -4,11 +4,15 @@ import { useState, useTransition } from "react";
 import { submitDebrief } from "@/app/debrief/actions";
 import type { DailyDebriefInput, MailLoad } from "@/lib/types";
 
+const inputClass =
+  "mt-1 w-full rounded-xl border border-[var(--cj-border)] bg-[var(--cj-bg-soft)] px-3 py-2 text-sm text-[var(--cj-text)]";
+
 type DebriefFormProps = {
   initial?: Partial<DailyDebriefInput>;
+  hasSession?: boolean;
 };
 
-export function DebriefForm({ initial }: DebriefFormProps) {
+export function DebriefForm({ initial, hasSession = false }: DebriefFormProps) {
   const [pending, startTransition] = useTransition();
   const [pin, setPin] = useState("");
   const [message, setMessage] = useState<string | null>(null);
@@ -93,20 +97,25 @@ export function DebriefForm({ initial }: DebriefFormProps) {
         });
       }}
     >
-      <div>
-        <label className="text-sm font-medium text-stone-700" htmlFor="pin">
-          PIN
-        </label>
-        <input
-          id="pin"
-          type="password"
-          inputMode="numeric"
-          value={pin}
-          onChange={(e) => setPin(e.target.value)}
-          className="mt-1 w-full rounded-xl border border-stone-200 px-3 py-2"
-          required
-        />
-      </div>
+      {!hasSession && (
+        <div>
+          <label className="cj-kicker" htmlFor="pin">
+            PIN
+          </label>
+          <input
+            id="pin"
+            type="password"
+            inputMode="numeric"
+            value={pin}
+            onChange={(e) => setPin(e.target.value)}
+            className={inputClass}
+            required
+          />
+        </div>
+      )}
+      {hasSession && (
+        <p className="cj-chip">Field session unlocked — PIN not required</p>
+      )}
 
       <Field
         label="Weight (lbs)"
@@ -149,13 +158,13 @@ export function DebriefForm({ initial }: DebriefFormProps) {
       />
 
       <div>
-        <label className="text-sm font-medium text-stone-700">Mail load</label>
+        <label className="cj-kicker">Mail load</label>
         <select
           value={form.mailLoad}
           onChange={(e) =>
             setForm((f) => ({ ...f, mailLoad: e.target.value as MailLoad | "" }))
           }
-          className="mt-1 w-full rounded-xl border border-stone-200 px-3 py-2"
+          className={inputClass}
         >
           <option value="">—</option>
           <option value="light">Light</option>
@@ -208,30 +217,26 @@ export function DebriefForm({ initial }: DebriefFormProps) {
       </div>
 
       <div>
-        <label className="text-sm font-medium text-stone-700">
-          Private note
-        </label>
+        <label className="cj-kicker">Private note</label>
         <textarea
           rows={3}
           value={form.privateNote}
           onChange={(e) =>
             setForm((f) => ({ ...f, privateNote: e.target.value }))
           }
-          className="mt-1 w-full rounded-xl border border-stone-200 px-3 py-2 text-sm"
+          className={inputClass}
         />
       </div>
 
       <div>
-        <label className="text-sm font-medium text-stone-700">
-          Public-safe note
-        </label>
+        <label className="cj-kicker">Public-safe note</label>
         <textarea
           rows={3}
           value={form.publicNote}
           onChange={(e) =>
             setForm((f) => ({ ...f, publicNote: e.target.value }))
           }
-          className="mt-1 w-full rounded-xl border border-stone-200 px-3 py-2 text-sm"
+          className={inputClass}
         />
         <label className="mt-2 flex items-center gap-2 text-sm">
           <input
@@ -246,12 +251,12 @@ export function DebriefForm({ initial }: DebriefFormProps) {
       </div>
 
       {error && (
-        <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">
+        <p className="rounded-lg border border-[var(--cj-red)]/40 bg-[var(--cj-red)]/10 px-3 py-2 text-sm text-[var(--cj-red)]">
           {error}
         </p>
       )}
       {message && (
-        <p className="rounded-lg bg-teal-50 px-3 py-2 text-sm text-teal-800">
+        <p className="rounded-lg border border-[var(--cj-green)]/40 bg-[var(--cj-green)]/10 px-3 py-2 text-sm text-[var(--cj-green)]">
           {message}
         </p>
       )}
@@ -259,7 +264,7 @@ export function DebriefForm({ initial }: DebriefFormProps) {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-2xl bg-teal-600 py-4 font-semibold text-white hover:bg-teal-700 disabled:opacity-60"
+        className="cj-button cj-button-primary disabled:opacity-50"
       >
         {pending ? "Saving…" : "Save debrief"}
       </button>
@@ -278,13 +283,13 @@ function Field({
 }) {
   return (
     <div>
-      <label className="text-sm font-medium text-stone-700">{label}</label>
+      <label className="cj-kicker">{label}</label>
       <input
         type="text"
         inputMode="decimal"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-1 w-full rounded-xl border border-stone-200 px-3 py-2"
+        className={inputClass}
       />
     </div>
   );

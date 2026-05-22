@@ -5,16 +5,35 @@ type CharacterCardProps = {
 };
 
 export function CharacterCard({ stats }: CharacterCardProps) {
+  const nextLevelXp = stats.level * 500;
+  const progress =
+    nextLevelXp > 0 ? Math.min(100, Math.round((stats.totalXp / nextLevelXp) * 100)) : 0;
+
   return (
-    <section className="rounded-2xl border border-teal-200 bg-gradient-to-br from-teal-50 to-white p-4">
-      <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">
-        Mailwalker
+    <section className="cj-panel rounded-2xl p-4">
+      <p className="cj-kicker">Mailwalker ID</p>
+      <p className="mt-1 font-mono text-2xl font-bold text-[var(--cj-text)]">
+        MAILWALKER
       </p>
-      <p className="mt-1 text-2xl font-bold text-stone-900">
-        Level {stats.level}
+      <p className="font-mono text-xs text-[var(--cj-muted)]">
+        Class: Career PTF Initiate
       </p>
-      <p className="text-sm text-stone-600">{stats.totalXp} XP total</p>
-      <p className="mt-2 text-sm text-stone-600">
+      <p className="mt-3 font-mono text-sm text-[var(--cj-cyan)]">
+        LVL {String(stats.level).padStart(2, "0")} · {stats.totalXp} XP
+      </p>
+      <div className="mt-2">
+        <div className="mb-1 flex justify-between font-mono text-[10px] text-[var(--cj-muted)]">
+          <span>Progress</span>
+          <span>{progress}%</span>
+        </div>
+        <div className="h-1.5 overflow-hidden rounded-full bg-[var(--cj-bg-soft)]">
+          <div
+            className="h-full bg-[var(--cj-green)]"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+      </div>
+      <p className="mt-3 font-mono text-xs text-[var(--cj-muted)]">
         Streak: {stats.currentStreak} day{stats.currentStreak === 1 ? "" : "s"}
       </p>
     </section>

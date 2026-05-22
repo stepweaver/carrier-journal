@@ -3,7 +3,7 @@ import { getPublishedJournalEntries } from "@/lib/daily-entry";
 import { formatDisplayDate } from "@/lib/dates";
 
 export const metadata = {
-  title: "Journal",
+  title: "Field Dispatches",
 };
 
 export default async function JournalPage() {
@@ -12,30 +12,28 @@ export default async function JournalPage() {
   return (
     <div className="space-y-4">
       <header>
-        <h1 className="text-2xl font-bold tracking-tight text-stone-900">
-          Journal
+        <p className="cj-kicker">CJ//PUBLIC CHANNEL</p>
+        <h1 className="cj-module-title mt-1 text-2xl font-bold">
+          FIELD DISPATCHES
         </h1>
-        <p className="mt-1 text-sm text-stone-600">
+        <p className="mt-1 text-sm text-[var(--cj-muted)]">
           Public-safe entries only. Private notes never appear here.
         </p>
       </header>
 
       {entries.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-stone-300 bg-white px-4 py-8 text-center text-sm text-stone-600">
-          No published entries yet. Mark a public-safe note in Debrief to share
+        <p className="cj-panel rounded-xl px-4 py-8 text-center text-sm text-[var(--cj-muted)]">
+          No transmissions yet. Mark a public-safe note in Debrief to publish
           here.
         </p>
       ) : (
         <ul className="space-y-3">
           {entries.map((entry) => (
-            <li
-              key={entry.id}
-              className="rounded-xl border border-stone-200 bg-white p-4"
-            >
-              <p className="text-xs font-medium text-stone-500">
-                {formatDisplayDate(entry.date)}
+            <li key={entry.id} className="cj-dispatch rounded-xl p-4">
+              <p className="font-mono text-xs font-bold uppercase tracking-wide text-[var(--cj-ink)]/70">
+                FIELD DISPATCH // {formatDisplayDate(entry.date).toUpperCase()}
               </p>
-              <p className="mt-2 whitespace-pre-wrap text-sm text-stone-800">
+              <p className="mt-2 whitespace-pre-wrap font-mono text-sm text-[var(--cj-ink)]">
                 {entry.publicNote}
               </p>
             </li>

@@ -5,7 +5,7 @@ type DisclaimerProps = {
 export function Disclaimer({ variant = "full" }: DisclaimerProps) {
   if (variant === "compact") {
     return (
-      <p className="text-xs text-stone-500">
+      <p className="text-xs text-[var(--cj-muted)]">
         Carrier Journal is a personal journal. It is not affiliated with,
         endorsed by, or representative of the United States Postal Service.
       </p>
@@ -13,7 +13,7 @@ export function Disclaimer({ variant = "full" }: DisclaimerProps) {
   }
 
   return (
-    <div className="space-y-2 rounded-xl border border-stone-200 bg-stone-50 px-3 py-3 text-xs text-stone-600">
+    <div className="cj-panel space-y-2 rounded-xl px-3 py-3 text-xs text-[var(--cj-muted)]">
       <p>
         Carrier Journal is a personal journal. It is not affiliated with,
         endorsed by, or representative of the United States Postal Service.
@@ -29,12 +29,12 @@ export function Disclaimer({ variant = "full" }: DisclaimerProps) {
 
 export function SafetyCard() {
   return (
-    <div
-      className="rounded-2xl border-2 border-amber-400 bg-amber-50 p-4 text-amber-950"
-      role="alert"
-    >
-      <h2 className="text-lg font-bold">Stop and cool down.</h2>
-      <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
+    <div className="cj-panel-hot rounded-2xl p-4 text-[#fff1f2]" role="alert">
+      <p className="cj-kicker text-[var(--cj-red)]">Safety protocol</p>
+      <h2 className="mt-1 font-mono text-lg font-bold uppercase tracking-wide">
+        Stop and cool down
+      </h2>
+      <ul className="mt-3 list-disc space-y-2 pl-5 font-mono text-sm">
         <li>Find shade, AC, or a cooler place if possible.</li>
         <li>Drink water if you can.</li>
         <li>

@@ -12,29 +12,28 @@ type TodaySummaryProps = {
 export function TodaySummary({
   dateLabel = formatDisplayDate(new Date()),
   waterOunces = 0,
-  hydrationGoal = 64,
+  hydrationGoal = 96,
   checkInDone = false,
 }: TodaySummaryProps) {
   const progress = hydrationGoal > 0 ? Math.min(waterOunces / hydrationGoal, 1) : 0;
 
   return (
     <section
-      className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm"
+      className="cj-panel rounded-2xl p-4"
       aria-labelledby="today-summary-heading"
     >
       <div className="mb-3 flex items-start justify-between gap-2">
         <div>
-          <h2
-            id="today-summary-heading"
-            className="text-sm font-semibold uppercase tracking-wide text-stone-500"
-          >
-            Today
+          <h2 id="today-summary-heading" className="cj-kicker">
+            Today&apos;s signal
           </h2>
-          <p className="text-base font-medium text-stone-900">{dateLabel}</p>
+          <p className="mt-1 font-mono text-sm text-[var(--cj-text)]">
+            {dateLabel.toUpperCase()}
+          </p>
         </div>
         <Link
           href="/today"
-          className="inline-flex items-center gap-0.5 text-sm font-medium text-teal-700 hover:text-teal-800"
+          className="inline-flex items-center gap-0.5 font-mono text-xs text-[var(--cj-cyan)] hover:underline"
         >
           Details
           <ChevronRight className="h-4 w-4" aria-hidden />
@@ -43,14 +42,14 @@ export function TodaySummary({
 
       <div className="space-y-3">
         <div>
-          <div className="mb-1 flex justify-between text-sm">
-            <span className="text-stone-600">Hydration</span>
-            <span className="font-medium text-stone-900">
-              {waterOunces} / {hydrationGoal} oz
+          <div className="mb-1 flex justify-between font-mono text-xs text-[var(--cj-muted)]">
+            <span>Hydration module</span>
+            <span>
+              {waterOunces} / {hydrationGoal} OZ
             </span>
           </div>
           <div
-            className="h-2 overflow-hidden rounded-full bg-stone-100"
+            className="h-2 overflow-hidden rounded-full bg-[var(--cj-bg-soft)]"
             role="progressbar"
             aria-valuenow={waterOunces}
             aria-valuemin={0}
@@ -58,16 +57,16 @@ export function TodaySummary({
             aria-label="Hydration progress"
           >
             <div
-              className="h-full rounded-full bg-teal-500 transition-all"
+              className="h-full rounded-full bg-[var(--cj-green)] transition-all"
               style={{ width: `${progress * 100}%` }}
             />
           </div>
         </div>
 
-        <p className="text-sm text-stone-600">
+        <p className="font-mono text-xs text-[var(--cj-muted)]">
           Daily check-in:{" "}
-          <span className={checkInDone ? "font-medium text-teal-700" : ""}>
-            {checkInDone ? "Done" : "Not yet"}
+          <span className={checkInDone ? "text-[var(--cj-green)]" : "text-[var(--cj-amber)]"}>
+            {checkInDone ? "COMPLETE" : "PENDING"}
           </span>
         </p>
       </div>

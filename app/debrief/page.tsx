@@ -1,5 +1,6 @@
 import { DebriefForm } from "@/components/debrief/debrief-form";
 import { Disclaimer } from "@/components/disclaimer";
+import { hasAdminSession } from "@/lib/auth";
 import { getTodayEntry } from "@/lib/daily-entry";
 import { formatDisplayDate } from "@/lib/dates";
 import type { DailyDebriefInput, MailLoad } from "@/lib/types";
@@ -9,6 +10,7 @@ export const metadata = {
 };
 
 export default async function DebriefPage() {
+  const hasSession = await hasAdminSession();
   const entry = await getTodayEntry();
 
   const initial: Partial<DailyDebriefInput> | undefined = entry
@@ -42,15 +44,17 @@ export default async function DebriefPage() {
   return (
     <div className="space-y-4">
       <header>
-        <h1 className="text-2xl font-bold tracking-tight text-stone-900">
-          Debrief
+        <p className="cj-kicker">CJ//TRANSMISSION</p>
+        <h1 className="cj-module-title mt-1 text-2xl font-bold">
+          END-OF-DAY DEBRIEF
         </h1>
-        <p className="mt-1 text-sm text-stone-600">
-          {formatDisplayDate(new Date())} — end-of-day reflection (PIN required)
+        <p className="mt-1 text-sm text-[var(--cj-muted)]">
+          {formatDisplayDate(new Date())} — transmission log
+          {hasSession ? " (session unlocked)" : " (PIN required)"}
         </p>
       </header>
 
-      <DebriefForm initial={initial} />
+      <DebriefForm initial={initial} hasSession={hasSession} />
       <Disclaimer />
     </div>
   );

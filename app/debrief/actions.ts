@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { verifyAdminPin } from "@/lib/auth";
+import { hasAdminSession, verifyAdminPin } from "@/lib/auth";
 import { saveDailyDebrief } from "@/lib/daily-entry";
 import type { DailyDebriefInput, MailLoad } from "@/lib/types";
 
@@ -14,7 +14,8 @@ export async function submitDebrief(
   pin: string,
   data: DailyDebriefInput
 ): Promise<DebriefFormState> {
-  if (!verifyAdminPin(pin)) {
+  const sessionOk = await hasAdminSession();
+  if (!sessionOk && !verifyAdminPin(pin)) {
     return { ok: false, error: "Invalid PIN." };
   }
 

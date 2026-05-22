@@ -1,8 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafaf9;
-  --foreground: #1c1917;
+  --background: #05080a;
+  --foreground: #e7f7ef;
+
+  --cj-bg: #05080a;
+  --cj-bg-soft: #091114;
+  --cj-panel: #0d181c;
+  --cj-panel-2: #111f25;
+  --cj-border: #1f3a42;
+
+  --cj-text: #e7f7ef;
+  --cj-muted: #7d969a;
+
+  --cj-cyan: #22f3ff;
+  --cj-green: #00ff9d;
+  --cj-amber: #ffcc66;
+  --cj-red: #ff4d5a;
+
+  --cj-paper: #e8dfc7;
+  --cj-ink: #101820;
+
+  --cj-route-blue: #243a63;
+  --cj-carrier-red: #8f2f3b;
 }
 
 @theme inline {
@@ -12,8 +32,126 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  background: var(--cj-bg);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(34, 243, 255, 0.12), transparent 32rem),
+    radial-gradient(circle at bottom right, rgba(0, 255, 157, 0.08), transparent 28rem),
+    var(--cj-bg);
+  color: var(--cj-text);
   font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.cj-screen {
+  min-height: 100vh;
+  color: var(--cj-text);
+}
+
+.cj-grid-bg {
+  background-image:
+    linear-gradient(rgba(34, 243, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 243, 255, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.cj-panel {
+  border: 1px solid rgba(34, 243, 255, 0.18);
+  background:
+    linear-gradient(180deg, rgba(17, 31, 37, 0.94), rgba(9, 17, 20, 0.96));
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.02) inset,
+    0 16px 40px rgba(0, 0, 0, 0.32);
+}
+
+.cj-panel-hot {
+  border: 1px solid rgba(255, 77, 90, 0.45);
+  background:
+    linear-gradient(180deg, rgba(80, 28, 32, 0.92), rgba(24, 10, 12, 0.96));
+  box-shadow:
+    0 0 24px rgba(255, 77, 90, 0.18),
+    0 16px 40px rgba(0, 0, 0, 0.36);
+}
+
+.cj-kicker {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cj-cyan);
+}
+
+.cj-module-title {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  letter-spacing: -0.03em;
+  color: var(--cj-text);
+}
+
+.cj-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 243, 255, 0.24);
+  background: rgba(34, 243, 255, 0.08);
+  padding: 0.25rem 0.6rem;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--cj-cyan);
+}
+
+.cj-button {
+  min-height: 3.5rem;
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid rgba(34, 243, 255, 0.18);
+  padding: 1rem;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition:
+    transform 120ms ease,
+    border-color 120ms ease,
+    background 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.cj-button:active {
+  transform: scale(0.985);
+}
+
+.cj-button-primary {
+  border-color: rgba(0, 255, 157, 0.45);
+  background: linear-gradient(180deg, rgba(0, 255, 157, 0.22), rgba(0, 255, 157, 0.08));
+  color: var(--cj-text);
+  box-shadow: 0 0 24px rgba(0, 255, 157, 0.12);
+}
+
+.cj-button-water {
+  border-color: rgba(34, 243, 255, 0.48);
+  background: linear-gradient(180deg, rgba(34, 243, 255, 0.22), rgba(34, 243, 255, 0.08));
+  color: var(--cj-text);
+  box-shadow: 0 0 24px rgba(34, 243, 255, 0.12);
+}
+
+.cj-button-danger {
+  border-color: rgba(255, 77, 90, 0.6);
+  background: linear-gradient(180deg, rgba(255, 77, 90, 0.26), rgba(255, 77, 90, 0.1));
+  color: #fff1f2;
+  box-shadow: 0 0 24px rgba(255, 77, 90, 0.16);
+}
+
+.cj-button-ghost {
+  border-color: rgba(231, 247, 239, 0.14);
+  background: rgba(231, 247, 239, 0.04);
+  color: var(--cj-text);
+}
+
+.cj-dispatch {
+  border: 1px solid rgba(232, 223, 199, 0.35);
+  background: linear-gradient(180deg, rgba(232, 223, 199, 0.96), rgba(216, 206, 180, 0.92));
+  color: var(--cj-ink);
 }

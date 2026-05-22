@@ -17,11 +17,11 @@ const navItems: {
   icon: typeof Home;
   primary?: boolean;
 }[] = [
-  { href: "/", label: "Home", icon: Home },
+  { href: "/", label: "Deck", icon: Home },
   { href: "/field", label: "Route", icon: MapPin, primary: true },
   { href: "/debrief", label: "Debrief", icon: ClipboardList },
-  { href: "/journal", label: "Journal", icon: BookOpen },
-  { href: "/stats", label: "Stats", icon: BarChart3 },
+  { href: "/journal", label: "Dispatch", icon: BookOpen },
+  { href: "/stats", label: "XP", icon: BarChart3 },
   { href: "/about", label: "About", icon: Info },
 ];
 
@@ -30,7 +30,7 @@ export function BottomNav() {
 
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-50 border-t border-stone-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80"
+      className="fixed bottom-0 left-0 right-0 z-50 border-t border-[var(--cj-border)] bg-[var(--cj-bg)]/92 backdrop-blur"
       aria-label="Main"
     >
       <div className="mx-auto flex max-w-lg items-stretch justify-around px-1 pb-[env(safe-area-inset-bottom)]">
@@ -42,17 +42,17 @@ export function BottomNav() {
             <Link
               key={href}
               href={href}
-              className={`flex min-w-0 flex-1 flex-col items-center gap-0.5 px-0.5 py-2 text-[10px] font-medium transition-colors sm:text-xs ${
+              className={`flex min-w-0 flex-1 flex-col items-center gap-0.5 px-0.5 py-2 font-mono text-[10px] font-medium uppercase tracking-wide transition-colors sm:text-[11px] ${
                 active
-                  ? "text-teal-700"
-                  : "text-stone-500 hover:text-stone-800"
-              } ${primary && !active ? "text-teal-600" : ""}`}
+                  ? "text-[var(--cj-cyan)] drop-shadow-[0_0_8px_rgba(34,243,255,0.45)]"
+                  : "text-[var(--cj-muted)] hover:text-[var(--cj-text)]"
+              } ${primary && !active ? "text-[var(--cj-green)]" : ""}`}
               aria-current={active ? "page" : undefined}
             >
               <Icon
                 className={`h-5 w-5 shrink-0 ${
                   active || primary ? "stroke-[2.5]" : ""
-                } ${primary ? "text-teal-600" : ""}`}
+                } ${primary ? "text-[var(--cj-green)]" : ""}`}
                 aria-hidden
               />
               <span className="truncate">{label}</span>
