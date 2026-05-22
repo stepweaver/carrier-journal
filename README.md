@@ -28,6 +28,16 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). Use **Route Mode** (`/field`) for one-tap logging on your phone.
 
+### SQLite / Node version mismatch
+
+If `/stats` or `/field` return 500 with `NODE_MODULE_VERSION` / `better_sqlite3.node` errors, two Node installs are fighting (common on Windows with Cursor + system Node). Fix:
+
+```bash
+node scripts/rebuild-native.mjs
+```
+
+Then **restart** `npm run dev`. Use one Node version consistently (e.g. `C:\Program Files\nodejs` on PATH before Cursor's bundled Node).
+
 ### Useful commands
 
 | Command | Description |
